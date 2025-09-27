@@ -1,81 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           targetNamespace="http://music.library.service/schema/user"
-           xmlns:tns="http://music.library.service/schema/user"
-           elementFormDefault="qualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-    <!-- User element definition -->
-    <xs:element name="user" type="tns:UserType"/>
-    
-    <!-- User list element -->
-    <xs:element name="users" type="tns:UserListType"/>
-    
-    <!-- User type definition -->
+    <xs:element name="User" type="UserType"/>
+
     <xs:complexType name="UserType">
         <xs:sequence>
-            <xs:element name="id" type="xs:string"/>
+            <xs:element name="id" type="xs:int" minOccurs="0"/>
             <xs:element name="username" type="xs:string"/>
             <xs:element name="email" type="xs:string"/>
-            <xs:element name="firstName" type="xs:string"/>
-            <xs:element name="lastName" type="xs:string"/>
-            <xs:element name="fullName" type="xs:string" minOccurs="0"/>
-            <xs:element name="createdAt" type="xs:dateTime"/>
-            <xs:element name="lastLogin" type="xs:dateTime" minOccurs="0"/>
-            <xs:element name="isActive" type="xs:boolean" default="true"/>
-        </xs:sequence>
-    </xs:complexType>
-    
-    <!-- User list type definition -->
-    <xs:complexType name="UserListType">
-        <xs:sequence>
-            <xs:element name="user" type="tns:UserType" minOccurs="0" maxOccurs="unbounded"/>
-        </xs:sequence>
-        <xs:attribute name="count" type="xs:int" use="optional"/>
-    </xs:complexType>
-    
-    <!-- User registration request -->
-    <xs:element name="userRegistrationRequest" type="tns:UserRegistrationRequestType"/>
-    
-    <xs:complexType name="UserRegistrationRequestType">
-        <xs:sequence>
-            <xs:element name="username" type="xs:string"/>
-            <xs:element name="password" type="xs:string"/>
-            <xs:element name="email" type="xs:string"/>
-            <xs:element name="firstName" type="xs:string"/>
-            <xs:element name="lastName" type="xs:string"/>
-        </xs:sequence>
-    </xs:complexType>
-    
-    <!-- User authentication request -->
-    <xs:element name="userAuthRequest" type="tns:UserAuthRequestType"/>
-    
-    <xs:complexType name="UserAuthRequestType">
-        <xs:sequence>
-            <xs:element name="username" type="xs:string"/>
-            <xs:element name="password" type="xs:string"/>
-        </xs:sequence>
-    </xs:complexType>
-    
-    <!-- Authentication response -->
-    <xs:element name="authResponse" type="tns:AuthResponseType"/>
-    
-    <xs:complexType name="AuthResponseType">
-        <xs:sequence>
-            <xs:element name="success" type="xs:boolean"/>
-            <xs:element name="token" type="xs:string" minOccurs="0"/>
-            <xs:element name="user" type="tns:UserType" minOccurs="0"/>
-            <xs:element name="message" type="xs:string" minOccurs="0"/>
-        </xs:sequence>
-    </xs:complexType>
-    
-    <!-- Password change request -->
-    <xs:element name="passwordChangeRequest" type="tns:PasswordChangeRequestType"/>
-    
-    <xs:complexType name="PasswordChangeRequestType">
-        <xs:sequence>
-            <xs:element name="username" type="xs:string"/>
-            <xs:element name="oldPassword" type="xs:string"/>
-            <xs:element name="newPassword" type="xs:string"/>
+            <xs:element name="createdAt" type="xs:dateTime" minOccurs="0"/>
         </xs:sequence>
     </xs:complexType>
 

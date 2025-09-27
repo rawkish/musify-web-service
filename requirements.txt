@@ -1,33 +1,22 @@
-# Music Library SOAP Service Requirements
-# 
-# Core dependencies for the music library service
-# Install with: pip install -r requirements.txt
+# music_library_service/requirements.txt
 
-# SOAP service framework
-spyne==2.14.0
+# SOAP Web Service Framework
+spyne
+lxml
+suds-py3
 
-# XML processing (required by spyne)
-lxml==4.9.3
+# Web Server & Database
+flask
+sqlalchemy
+# Using sqlite which is built-in, but if you switch to PostgreSQL:
+# psycopg2-binary
 
-# HTTP client for testing
-requests==2.31.0
+# XML Processing & Validation
+xmlschema
+xmltodict
+dicttoxml
 
-# Data validation and parsing
-python-dateutil==2.8.2
-
-# Development and testing
-pytest==7.4.2
-pytest-cov==4.1.0
-
-# Optional: Database support (uncomment if needed)
-# sqlalchemy==2.0.21
-# psycopg2-binary==2.9.7  # PostgreSQL
-# pymysql==1.1.0          # MySQL
-
-# Optional: Logging and monitoring
-# structlog==23.1.0
-# prometheus-client==0.17.1
-
-# Optional: Configuration management
-# python-dotenv==1.0.0
-# pyyaml==6.0.1
+# Authentication & Security
+bcrypt
+pyjwt
+cryptography

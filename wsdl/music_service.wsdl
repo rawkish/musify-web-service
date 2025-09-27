@@ -1,245 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+<definitions name="MusicLibraryService"
+             targetNamespace="music.library.service"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
              xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
-             xmlns:tns="http://music.library.service"
-             xmlns:user="http://music.library.service/schema/user"
-             xmlns:track="http://music.library.service/schema/track"
-             xmlns:playlist="http://music.library.service/schema/playlist"
-             targetNamespace="http://music.library.service">
+             xmlns:tns="music.library.service"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
 
-    <!-- Import schemas -->
-    <types>
-        <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-            <xsd:import namespace="http://music.library.service/schema/user" 
-                       schemaLocation="schemas/user.xsd"/>
-            <xsd:import namespace="http://music.library.service/schema/track" 
-                       schemaLocation="schemas/track.xsd"/>
-            <xsd:import namespace="http://music.library.service/schema/playlist" 
-                       schemaLocation="schemas/playlist.xsd"/>
-        </xsd:schema>
-    </types>
-
-    <!-- Messages for User operations -->
-    <message name="RegisterUserRequest">
-        <part name="request" element="user:userRegistrationRequest"/>
+    <message name="registerUserRequest">
+        <part name="username" type="xsd:string"/>
+        <part name="email" type="xsd:string"/>
+        <part name="password" type="xsd:string"/>
     </message>
-    <message name="RegisterUserResponse">
-        <part name="response" element="user:user"/>
-    </message>
-    
-    <message name="AuthenticateUserRequest">
-        <part name="request" element="user:userAuthRequest"/>
-    </message>
-    <message name="AuthenticateUserResponse">
-        <part name="response" element="user:authResponse"/>
-    </message>
-    
-    <message name="GetUserRequest">
-        <part name="userId" type="xsd:string"/>
-    </message>
-    <message name="GetUserResponse">
-        <part name="response" element="user:user"/>
+    <message name="registerUserResponse">
+        <part name="status" type="xsd:string"/>
+        <part name="userId" type="xsd:integer"/>
     </message>
 
-    <!-- Messages for Track operations -->
-    <message name="AddTrackRequest">
-        <part name="request" element="track:trackCreateRequest"/>
-    </message>
-    <message name="AddTrackResponse">
-        <part name="response" element="track:track"/>
-    </message>
-    
-    <message name="GetTrackRequest">
-        <part name="trackId" type="xsd:string"/>
-    </message>
-    <message name="GetTrackResponse">
-        <part name="response" element="track:track"/>
-    </message>
-    
-    <message name="SearchTracksRequest">
-        <part name="request" element="track:trackSearchRequest"/>
-    </message>
-    <message name="SearchTracksResponse">
-        <part name="response" element="track:tracks"/>
-    </message>
-
-    <!-- Messages for Playlist operations -->
-    <message name="CreatePlaylistRequest">
-        <part name="request" element="playlist:playlistCreateRequest"/>
-    </message>
-    <message name="CreatePlaylistResponse">
-        <part name="response" element="playlist:playlist"/>
-    </message>
-    
-    <message name="GetPlaylistRequest">
-        <part name="playlistId" type="xsd:string"/>
-    </message>
-    <message name="GetPlaylistResponse">
-        <part name="response" element="playlist:playlist"/>
-    </message>
-    
-    <message name="GetUserPlaylistsRequest">
-        <part name="userId" type="xsd:string"/>
-    </message>
-    <message name="GetUserPlaylistsResponse">
-        <part name="response" element="playlist:playlists"/>
-    </message>
-    
-    <message name="AddTrackToPlaylistRequest">
-        <part name="request" element="playlist:addTrackToPlaylistRequest"/>
-    </message>
-    <message name="AddTrackToPlaylistResponse">
-        <part name="success" type="xsd:boolean"/>
-    </message>
-    
-    <message name="RemoveTrackFromPlaylistRequest">
-        <part name="request" element="playlist:removeTrackFromPlaylistRequest"/>
-    </message>
-    <message name="RemoveTrackFromPlaylistResponse">
-        <part name="success" type="xsd:boolean"/>
-    </message>
-
-    <!-- Port Type -->
     <portType name="MusicLibraryPortType">
-        <!-- User operations -->
-        <operation name="RegisterUser">
-            <input message="tns:RegisterUserRequest"/>
-            <output message="tns:RegisterUserResponse"/>
-        </operation>
-        
-        <operation name="AuthenticateUser">
-            <input message="tns:AuthenticateUserRequest"/>
-            <output message="tns:AuthenticateUserResponse"/>
-        </operation>
-        
-        <operation name="GetUser">
-            <input message="tns:GetUserRequest"/>
-            <output message="tns:GetUserResponse"/>
-        </operation>
-
-        <!-- Track operations -->
-        <operation name="AddTrack">
-            <input message="tns:AddTrackRequest"/>
-            <output message="tns:AddTrackResponse"/>
-        </operation>
-        
-        <operation name="GetTrack">
-            <input message="tns:GetTrackRequest"/>
-            <output message="tns:GetTrackResponse"/>
-        </operation>
-        
-        <operation name="SearchTracks">
-            <input message="tns:SearchTracksRequest"/>
-            <output message="tns:SearchTracksResponse"/>
-        </operation>
-
-        <!-- Playlist operations -->
-        <operation name="CreatePlaylist">
-            <input message="tns:CreatePlaylistRequest"/>
-            <output message="tns:CreatePlaylistResponse"/>
-        </operation>
-        
-        <operation name="GetPlaylist">
-            <input message="tns:GetPlaylistRequest"/>
-            <output message="tns:GetPlaylistResponse"/>
-        </operation>
-        
-        <operation name="GetUserPlaylists">
-            <input message="tns:GetUserPlaylistsRequest"/>
-            <output message="tns:GetUserPlaylistsResponse"/>
-        </operation>
-        
-        <operation name="AddTrackToPlaylist">
-            <input message="tns:AddTrackToPlaylistRequest"/>
-            <output message="tns:AddTrackToPlaylistResponse"/>
-        </operation>
-        
-        <operation name="RemoveTrackFromPlaylist">
-            <input message="tns:RemoveTrackFromPlaylistRequest"/>
-            <output message="tns:RemoveTrackFromPlaylistResponse"/>
+        <operation name="registerUser">
+            <input message="tns:registerUserRequest"/>
+            <output message="tns:registerUserResponse"/>
         </operation>
     </portType>
 
-    <!-- Binding -->
-    <binding name="MusicLibraryBinding" type="tns:MusicLibraryPortType">
-        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
-        
-        <!-- User operations -->
-        <operation name="RegisterUser">
-            <soap:operation soapAction="urn:RegisterUser"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
-        </operation>
-        
-        <operation name="AuthenticateUser">
-            <soap:operation soapAction="urn:AuthenticateUser"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
-        </operation>
-        
-        <operation name="GetUser">
-            <soap:operation soapAction="urn:GetUser"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
-        </operation>
-
-        <!-- Track operations -->
-        <operation name="AddTrack">
-            <soap:operation soapAction="urn:AddTrack"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
-        </operation>
-        
-        <operation name="GetTrack">
-            <soap:operation soapAction="urn:GetTrack"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
-        </operation>
-        
-        <operation name="SearchTracks">
-            <soap:operation soapAction="urn:SearchTracks"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
-        </operation>
-
-        <!-- Playlist operations -->
-        <operation name="CreatePlaylist">
-            <soap:operation soapAction="urn:CreatePlaylist"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
-        </operation>
-        
-        <operation name="GetPlaylist">
-            <soap:operation soapAction="urn:GetPlaylist"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
-        </operation>
-        
-        <operation name="GetUserPlaylists">
-            <soap:operation soapAction="urn:GetUserPlaylists"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
-        </operation>
-        
-        <operation name="AddTrackToPlaylist">
-            <soap:operation soapAction="urn:AddTrackToPlaylist"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
-        </operation>
-        
-        <operation name="RemoveTrackFromPlaylist">
-            <soap:operation soapAction="urn:RemoveTrackFromPlaylist"/>
-            <input><soap:body use="literal"/></input>
-            <output><soap:body use="literal"/></output>
+    <binding name="MusicLibrarySoapBinding" type="tns:MusicLibraryPortType">
+        <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="registerUser">
+            <soap:operation soapAction="registerUser"/>
+            <input><soap:body use="literal" namespace="music.library.service"/></input>
+            <output><soap:body use="literal" namespace="music.library.service"/></output>
         </operation>
     </binding>
 
-    <!-- Service -->
     <service name="MusicLibraryService">
-        <documentation>Music Library SOAP Web Service</documentation>
-        <port name="MusicLibraryPort" binding="tns:MusicLibraryBinding">
-            <soap:address location="http://localhost:8000/music-library"/>
+        <port name="MusicLibraryPort" binding="tns:MusicLibrarySoapBinding">
+            <soap:address location="http://127.0.0.1:5000/"/>
         </port>
     </service>
-
 </definitions>

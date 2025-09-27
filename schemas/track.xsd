@@ -1,80 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           targetNamespace="http://music.library.service/schema/track"
-           xmlns:tns="http://music.library.service/schema/track"
-           elementFormDefault="qualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-    <!-- Track element definition -->
-    <xs:element name="track" type="tns:TrackType"/>
-    
-    <!-- Track list element -->
-    <xs:element name="tracks" type="tns:TrackListType"/>
-    
-    <!-- Track type definition -->
+    <xs:element name="Track" type="TrackType"/>
+
     <xs:complexType name="TrackType">
         <xs:sequence>
-            <xs:element name="id" type="xs:string"/>
+            <xs:element name="id" type="xs:int" minOccurs="0"/>
             <xs:element name="title" type="xs:string"/>
             <xs:element name="artist" type="xs:string"/>
-            <xs:element name="album" type="xs:string"/>
-            <xs:element name="genre" type="xs:string"/>
-            <xs:element name="duration" type="xs:int" minOccurs="0"/>
-            <xs:element name="durationStr" type="xs:string" minOccurs="0"/>
-            <xs:element name="filePath" type="xs:string" minOccurs="0"/>
-            <xs:element name="fileSize" type="xs:long" minOccurs="0"/>
-            <xs:element name="bitRate" type="xs:int" minOccurs="0"/>
-            <xs:element name="sampleRate" type="xs:int" minOccurs="0"/>
-            <xs:element name="createdAt" type="xs:dateTime"/>
-            <xs:element name="updatedAt" type="xs:dateTime" minOccurs="0"/>
-            <xs:element name="isAvailable" type="xs:boolean" default="true"/>
-        </xs:sequence>
-    </xs:complexType>
-    
-    <!-- Track list type definition -->
-    <xs:complexType name="TrackListType">
-        <xs:sequence>
-            <xs:element name="track" type="tns:TrackType" minOccurs="0" maxOccurs="unbounded"/>
-        </xs:sequence>
-        <xs:attribute name="count" type="xs:int" use="optional"/>
-    </xs:complexType>
-    
-    <!-- Track search request -->
-    <xs:element name="trackSearchRequest" type="tns:TrackSearchRequestType"/>
-    
-    <xs:complexType name="TrackSearchRequestType">
-        <xs:sequence>
-            <xs:element name="query" type="xs:string"/>
-            <xs:element name="limit" type="xs:int" minOccurs="0" default="50"/>
-            <xs:element name="offset" type="xs:int" minOccurs="0" default="0"/>
-            <xs:element name="searchBy" type="tns:SearchByType" minOccurs="0" default="all"/>
-        </xs:sequence>
-    </xs:complexType>
-    
-    <!-- Search by enumeration -->
-    <xs:simpleType name="SearchByType">
-        <xs:restriction base="xs:string">
-            <xs:enumeration value="all"/>
-            <xs:enumeration value="title"/>
-            <xs:enumeration value="artist"/>
-            <xs:enumeration value="album"/>
-            <xs:enumeration value="genre"/>
-        </xs:restriction>
-    </xs:simpleType>
-    
-    <!-- Track create request -->
-    <xs:element name="trackCreateRequest" type="tns:TrackCreateRequestType"/>
-    
-    <xs:complexType name="TrackCreateRequestType">
-        <xs:sequence>
-            <xs:element name="title" type="xs:string"/>
-            <xs:element name="artist" type="xs:string"/>
-            <xs:element name="album" type="xs:string"/>
-            <xs:element name="genre" type="xs:string"/>
-            <xs:element name="duration" type="xs:int"/>
+            <xs:element name="album" type="xs:string" minOccurs="0"/>
+            <xs:element name="genre" type="xs:string" minOccurs="0"/>
+            <xs:element name="duration" type="xs:float" minOccurs="0"/>
             <xs:element name="filePath" type="xs:string"/>
-            <xs:element name="fileSize" type="xs:long"/>
-            <xs:element name="bitRate" type="xs:int"/>
-            <xs:element name="sampleRate" type="xs:int"/>
+            <xs:element name="releaseDate" type="xs:dateTime" minOccurs="0"/>
         </xs:sequence>
     </xs:complexType>
 

@@ -1,49 +1,28 @@
-# User model
-"""
-User data model for music library service
-"""
+# music_library_service/models/user.py
 
-from dataclasses import dataclass
-from typing import Optional, List
-from datetime import datetime
+from sqlalchemy import create_engine, Column, Integer, String, DateTime, ForeignKey
+from sqlalchemy.orm import relationship, sessionmaker
+from sqlalchemy.ext.declarative import declarative_base
+import datetime
+import bcrypt
 
-@dataclass
-class User:
-    """User model class"""
-    id: str
-    username: str
-    email: str
-    first_name: str
-    last_name: str
-    created_at: datetime
-    last_login: Optional[datetime] = None
-    is_active: bool = True
-    
-    def to_dict(self) -> dict:
-        """Convert user to dictionary"""
-        return {
-            'id': self.id,
-            'username': self.username,
-            'email': self.email,
-            'first_name': self.first_name,
-            'last_name': self.last_name,
-            'created_at': self.created_at.isoformat(),
-            'last_login': self.last_login.isoformat() if self.last_login else None,
-            'is_active': self.is_active
-        }
-    
-    @classmethod
-    def from_dict(cls, data: dict) -> 'User':
-        """Create user from dictionary"""
-        user = cls(
-            id=data['id'],
-            username=data['username'],
-            email=data['email'],
-            first_name=data['first_name'],
-            last_name=data['last_name'],
-            created_at=datetime.fromisoformat(data['created_at']),
-            is_active=data.get('is_active', True)
-        )
-        if data.get('last_login'):
-            user.last_login = datetime.fromisoformat(data['last_login'])
-        return user
+Base = declarative_base()
+
+class User(Base):
+    __tablename__ = 'users'
+
+    id = Column(Integer, primary_key=True)
+    username = Column(String(80), unique=True, nullable=False)
+    email = Column(String(120), unique=True, nullable=False)
+    password_hash = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    playlists = relationship("Playlist", back_populates="user")
+    ratings = relationship("UserRating", back_populates="user")
+    history = relationship("ListeningHistory", back_populates="user")
+
+    def set_password(self, password):
+        self.password_hash = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
+
+    def check_password(self, password):
+        return bcrypt.checkpw(password.encode('utf-8'), self.password_hash.encode('utf-8'))
