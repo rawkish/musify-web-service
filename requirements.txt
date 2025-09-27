@@ -8,8 +8,11 @@ suds-py3
 # Web Server & Database
 flask
 sqlalchemy
+flask-cors
+
 # Using sqlite which is built-in, but if you switch to PostgreSQL:
 # psycopg2-binary
+PyQt6
 
 # XML Processing & Validation
 xmlschema

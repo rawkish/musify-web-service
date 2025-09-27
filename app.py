@@ -1,6 +1,7 @@
 # music_library_service/app.py
 
 from flask import Flask
+from flask_cors import CORS
 from spyne import Application, rpc, ServiceBase, Unicode, Integer, Float, Iterable
 from spyne.protocol.soap import Soap11
 from spyne.server.wsgi import WsgiApplication
@@ -45,7 +46,7 @@ class MusicLibraryService(ServiceBase):
     @rpc(Unicode, Integer, Integer, _returns=Iterable(Unicode))
     def searchTrackByTitle(ctx, title, limit=10, offset=0):
         tracks = music_service.search_tracks_logic(db_session, title, 'title', limit, offset)
-        return [f"ID: {t.id}, Title: {t.title}, Artist: {t.artist}" for t in tracks]
+        return [f"ID: {t.id}, Title: {t.title}, Artist: {t.artist}, Path:{t.file_path}" for t in tracks]
 
     @rpc(Integer, Unicode, _returns=Unicode)
     def createPlaylist(ctx, user_id, playlist_name):
@@ -66,6 +67,7 @@ class MusicLibraryService(ServiceBase):
 
 # --- Flask App and Spyne Integration ---
 app = Flask(__name__)
+CORS(app)
 
 # Create the Spyne application
 spyne_app = Application([MusicLibraryService],

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Library SOAP Client</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Music Library SOAP Client</h1>
+
+        <form onsubmit="event.preventDefault(); registerUser();">
+            <h2>Register User</h2>
+            <input type="text" id="regUsername" placeholder="Username" required>
+            <input type="email" id="regEmail" placeholder="Email" required>
+            <input type="password" id="regPassword" placeholder="Password" required>
+            <button type="submit">Register</button>
+        </form>
+
+        <form onsubmit="event.preventDefault(); authenticateUser();">
+            <h2>Authenticate User</h2>
+            <input type="text" id="authUsername" placeholder="Username" required>
+            <input type="password" id="authPassword" placeholder="Password" required>
+            <button type="submit">Authenticate & Get Token</button>
+        </form>
+
+        <form onsubmit="event.preventDefault(); addTrack();">
+            <h2>Add Track</h2>
+            <input type="text" id="trackTitle" placeholder="Title" required>
+            <input type="text" id="trackArtist" placeholder="Artist" required>
+            <input type="text" id="trackAlbum" placeholder="Album">
+            <input type="text" id="trackGenre" placeholder="Genre">
+            <input type="number" step="0.1" id="trackDuration" placeholder="Duration (seconds)" required>
+            <input type="text" id="trackFilePath" placeholder="File Path (e.g., /music/track.mp3)" required>
+            <button type="submit">Add Track</button>
+        </form>
+
+        <form onsubmit="event.preventDefault(); searchTracks();">
+            <h2>Search Tracks by Title</h2>
+            <input type="text" id="searchTitle" placeholder="Search Title" required>
+            <button type="submit">Search</button>
+        </form>
+
+        <form onsubmit="event.preventDefault(); createPlaylist();">
+            <h2>Create Playlist</h2>
+            <input type="number" id="playlistUserId" placeholder="User ID" required>
+            <input type="text" id="playlistName" placeholder="Playlist Name" required>
+            <button type="submit">Create Playlist</button>
+        </form>
+
+        <form onsubmit="event.preventDefault(); rateTrack();">
+            <h2>Rate Track</h2>
+            <input type="number" id="rateUserId" placeholder="User ID" required>
+            <input type="number" id="rateTrackId" placeholder="Track ID" required>
+            <input type="number" id="rating" placeholder="Rating (1-5)" min="1" max="5" required>
+            <button type="submit">Rate Track</button>
+        </form>
+        
+        <div class="response-area">
+            <h3>Server Response</h3>
+            <pre id="responseArea">Responses from the server will appear here...</pre>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
