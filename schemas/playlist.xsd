@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://music.library.service/schema/playlist"
+           xmlns:tns="http://music.library.service/schema/playlist"
+           xmlns:track="http://music.library.service/schema/track"
+           elementFormDefault="qualified">
+
+    <!-- Import track schema -->
+    <xs:import namespace="http://music.library.service/schema/track" 
+               schemaLocation="track.xsd"/>
+
+    <!-- Playlist element definition -->
+    <xs:element name="playlist" type="tns:PlaylistType"/>
+    
+    <!-- Playlist list element -->
+    <xs:element name="playlists" type="tns:PlaylistListType"/>
+    
+    <!-- Playlist type definition -->
+    <xs:complexType name="PlaylistType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="userId" type="xs:string"/>
+            <xs:element name="trackIds" type="tns:TrackIdListType" minOccurs="0"/>
+            <xs:element name="tracks" type="track:TrackListType" minOccurs="0"/>
+            <xs:element name="trackCount" type="xs:int" minOccurs="0"/>
+            <xs:element name="isPublic" type="xs:boolean" default="false"/>
+            <xs:element name="createdAt" type="xs:dateTime"/>
+            <xs:element name="updatedAt" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Track ID list type -->
+    <xs:complexType name="TrackIdListType">
+        <xs:sequence>
+            <xs:element name="trackId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Playlist list type definition -->
+    <xs:complexType name="PlaylistListType">
+        <xs:sequence>
+            <xs:element name="playlist" type="tns:PlaylistType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="count" type="xs:int" use="optional"/>
+    </xs:complexType>
+    
+    <!-- Playlist creation request -->
+    <xs:element name="playlistCreateRequest" type="tns:PlaylistCreateRequestType"/>
+    
+    <xs:complexType name="PlaylistCreateRequestType">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="userId" type="xs:string"/>
+            <xs:element name="isPublic" type="xs:boolean" default="false"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Add track to playlist request -->
+    <xs:element name="addTrackToPlaylistRequest" type="tns:AddTrackToPlaylistRequestType"/>
+    
+    <xs:complexType name="AddTrackToPlaylistRequestType">
+        <xs:sequence>
+            <xs:element name="playlistId" type="xs:string"/>
+            <xs:element name="trackId" type="xs:string"/>
+            <xs:element name="userId" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Remove track from playlist request -->
+    <xs:element name="removeTrackFromPlaylistRequest" type="tns:RemoveTrackFromPlaylistRequestType"/>
+    
+    <xs:complexType name="RemoveTrackFromPlaylistRequestType">
+        <xs:sequence>
+            <xs:element name="playlistId" type="xs:string"/>
+            <xs:element name="trackId" type="xs:string"/>
+            <xs:element name="userId" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Playlist update request -->
+    <xs:element name="playlistUpdateRequest" type="tns:PlaylistUpdateRequestType"/>
+    
+    <xs:complexType name="PlaylistUpdateRequestType">
+        <xs:sequence>
+            <xs:element name="playlistId" type="xs:string"/>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="isPublic" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="userId" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
