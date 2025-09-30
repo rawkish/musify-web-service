@@ -2,12 +2,13 @@
 
 from flask import Flask
 from flask_cors import CORS
-from spyne import Application, rpc, ServiceBase, Unicode, Integer, Float, Iterable
+from spyne import Application, rpc, ServiceBase, Unicode, Integer, Float, Iterable, ComplexModel
 from spyne.protocol.soap import Soap11
 from spyne.server.wsgi import WsgiApplication
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 import click
+from lxml import etree
 
 # Import models and services
 from models.user import Base, User
@@ -17,6 +18,24 @@ from services import auth_service, music_service
 engine = create_engine('sqlite:///music_library.db')
 Session = sessionmaker(bind=engine)
 db_session = Session()
+
+# --- Spyne Complex Types (Data Structures for API Responses) ---
+
+class TrackInfo(ComplexModel):
+    id = Integer
+    title = Unicode
+    artist = Unicode
+    average_rating = Float
+
+class PlaylistInfo(ComplexModel):
+    id = Integer
+    name = Unicode
+
+class TrackInPlaylist(ComplexModel):
+    id = Integer
+    title = Unicode
+    artist = Unicode
+
 
 # --- Spyne Service Definition ---
 class MusicLibraryService(ServiceBase):
@@ -63,6 +82,34 @@ class MusicLibraryService(ServiceBase):
             return f"Track {track_id} rated {rating} by user {user_id}."
         except ValueError as e:
             return f"Error: {str(e)}"
+        
+    @rpc(_returns=Iterable(TrackInfo))
+    def getAllTracks(ctx):
+        """Returns a list of all tracks with their average rating."""
+        tracks_with_ratings = music_service.get_all_tracks_logic(db_session)
+        for track in tracks_with_ratings:
+            yield TrackInfo(
+                id=track.id, 
+                title=track.title, 
+                artist=track.artist, 
+                average_rating=track.average_rating
+            )
+
+    @rpc(Integer, _returns=Iterable(PlaylistInfo))
+    def getUserPlaylists(ctx, user_id):
+        """Returns all playlists for a specific user."""
+        playlists = music_service.get_user_playlists_logic(db_session, user_id)
+        for p in playlists:
+            yield PlaylistInfo(id=p.id, name=p.name)
+
+    @rpc(Integer, _returns=Iterable(TrackInPlaylist))
+    def getPlaylistTracks(ctx, playlist_id):
+        """Returns all tracks within a specific playlist."""
+        tracks = music_service.get_playlist_tracks_logic(db_session, playlist_id)
+        for track in tracks:
+            yield TrackInPlaylist(id=track.id, title=track.title, artist=track.artist)
+
+
 
 
 # --- Flask App and Spyne Integration ---

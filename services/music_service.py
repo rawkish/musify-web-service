@@ -84,3 +84,29 @@ def rate_track_logic(session, user_id, track_id, rating):
     
     session.commit()
     return True
+
+def get_all_tracks_logic(session):
+    """Retrieves all tracks and their average ratings."""
+    # Query to join Track with UserRating and calculate the average rating for each track.
+    # A left join is used to include tracks that have not been rated yet.
+    results = session.query(
+        Track.id,
+        Track.title,
+        Track.artist,
+        func.avg(UserRating.rating).label('average_rating')
+    ).outerjoin(UserRating, Track.id == UserRating.track_id)\
+     .group_by(Track.id).all()
+    return results
+
+def get_user_playlists_logic(session, user_id):
+    """Retrieves all playlists for a given user."""
+    return session.query(Playlist).filter_by(user_id=user_id).all()
+
+def get_playlist_tracks_logic(session, playlist_id):
+    """Retrieves all tracks within a specific playlist, in order."""
+    results = session.query(Track)\
+        .join(PlaylistTrack, Track.id == PlaylistTrack.track_id)\
+        .filter(PlaylistTrack.playlist_id == playlist_id)\
+        .order_by(PlaylistTrack.position)\
+        .all()
+    return results
